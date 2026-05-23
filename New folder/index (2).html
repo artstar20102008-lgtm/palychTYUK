@@ -1,0 +1,3795 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHANTOM STUDIOS — Интерактивное кинематографическое цифровое агентство</title>
+  <meta name="description" content="PHANTOM STUDIOS — элитное цифровое креативное агентство, создающее высокотехнологичные интерактивные сайты уровня Awwwards, премиальные WebGL-интерфейсы и кинематографический опыт для брендов.">
+  
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9zou0NS-TDKl0PGxPqPDFE5wSeGSM4HXP7LFSXMo8ksAWyZQSkhvFDaivGzu-Gwr4OMTGQkoZVS247IjqS1CQOPggB0ivyHlE0iONhBwcJ97A3hQaZANtOLJdG_osMn1KpSM7FZ-v_DzhiUbbw5U-TnujHykMTc4oKbDrqrSEn39OyvSgpFK2yrDbahxc0DTuOy7jPKU_Mov0aYv_lXFxiMwqgBndY8317uhsQ4pgdpIWBNM78FkWGxqZw2VLbl8wntYUdGH5XbMwIwFVrQe2dvpB-1Pn_ouOB8dIX6-jBI_L48mDNdF50eJx84x3-eA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNFl6VmhPR014TUROaFlqZ3lZVFV5TURBd05qVXlOMlV4WVdNM1l6RTRNakE0TVRBeE1ERmhNMkl4WXpZMk56a1NDeElIRUoybW12cU1CaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+    /* ==========================================================================
+   PHANTOM STUDIOS — Core Styling & Liquid Glass System (Expanded Version)
+   Curated with rich cyberpunk aesthetics, HSL color system, holographic grids,
+   volumetric red glow arrays, and GPU-accelerated micro-animations.
+   ========================================================================== */
+
+/* 1. GOOGLE FONTS IMPORT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700&family=Syncopate:wght@400;700&display=swap');
+
+/* 2. CORE VARIABLES & DESIGN TOKENS */
+:root {
+  /* Color Palette */
+  --bg-deep: #050505;
+  --bg-graphite: #0d0d0d;
+  --bg-card: rgba(13, 13, 13, 0.65);
+  --accent-crimson: #ff1f1f;
+  --accent-glow: rgba(255, 31, 31, 0.7);
+  --accent-soft-glow: rgba(255, 31, 31, 0.15);
+  --text-pure: #ffffff;
+  --text-silver: #d2d2d7;
+  --text-muted: #6e6e73;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-glow: rgba(255, 31, 31, 0.35);
+  --glass-bg: rgba(10, 10, 10, 0.5);
+  
+  /* Fonts */
+  --font-display: 'Syncopate', sans-serif;
+  --font-ui: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Transition Physics */
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-elastic: all 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: all 0.25s ease-out;
+}
+
+/* 3. RESET & UTILITY BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-pure);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  scroll-behavior: auto; /* Governed by Lenis */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-graphite);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 31, 31, 0.15);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-crimson);
+}
+
+/* Background Scene Layers */
+.scene-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.radial-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 35%, rgba(5, 5, 5, 0.9) 85%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cyber-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(255, 31, 31, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 31, 31, 0.012) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center center;
+  z-index: 3;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.noise-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Master content container */
+#app {
+  position: relative;
+  width: 100%;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   4. LIQUID GLASS & GLOW UTILITIES
+   ========================================================================== */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  transition: var(--transition-smooth);
+}
+
+.liquid-glass:hover {
+  border-color: var(--glass-border-glow);
+  box-shadow: 
+    0 12px 40px 0 rgba(255, 31, 31, 0.08),
+    0 0 15px rgba(255, 31, 31, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+.red-glow-text {
+  text-shadow: 0 0 12px var(--accent-glow);
+}
+
+.red-ambient-light {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--accent-soft-glow) 0%, rgba(255, 31, 31, 0) 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: screen;
+}
+
+/* ==========================================================================
+   5. INTERACTIVE SOUND TOGGLE & HEADER
+   ========================================================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 6%;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.header-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  color: var(--text-pure);
+  text-decoration: none;
+  pointer-events: auto;
+  position: relative;
+}
+
+.logo-accent {
+  color: var(--accent-crimson);
+  text-shadow: 0 0 8px var(--accent-glow);
+  position: relative;
+}
+
+/* Branding Core pulsing core T keyframes */
+.logo-pulse-t {
+  display: inline-block;
+  animation: logoPulseCore 4s ease-in-out infinite;
+}
+
+@keyframes logoPulseCore {
+  0%, 100% {
+    text-shadow: 0 0 6px var(--accent-glow);
+    color: var(--accent-crimson);
+    filter: brightness(1);
+  }
+  48% {
+    text-shadow: 0 0 15px var(--accent-glow), 0 0 25px var(--accent-crimson);
+    color: #ff5454;
+    filter: brightness(1.2);
+  }
+  50% {
+    text-shadow: 0 0 8px var(--accent-glow);
+    color: var(--accent-crimson);
+    filter: brightness(0.9); /* Organic micro-flicker */
+  }
+  52% {
+    text-shadow: 0 0 16px var(--accent-glow), 0 0 28px var(--accent-crimson);
+    color: #ff5454;
+    filter: brightness(1.22);
+  }
+}
+
+.sound-toggle-container {
+  pointer-events: auto;
+}
+
+.sound-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 10, 10, 0.45);
+  backdrop-filter: blur(15px);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: var(--transition-elastic);
+}
+
+.sound-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--accent-crimson);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: var(--transition-smooth);
+}
+
+.sound-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--accent-soft-glow);
+}
+
+.sound-btn.unmuted::after {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.sound-btn.unmuted {
+  border-color: transparent;
+}
+
+.sound-waves {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 22px;
+  height: 16px;
+}
+
+.sound-wave-bar {
+  width: 2px;
+  background-color: var(--text-silver);
+  border-radius: 2px;
+  transition: height 0.3s, background-color 0.3s;
+}
+
+.sound-wave-bar:nth-child(1) { height: 6px; }
+.sound-wave-bar:nth-child(2) { height: 12px; }
+.sound-wave-bar:nth-child(3) { height: 8px; }
+.sound-wave-bar:nth-child(4) { height: 14px; }
+.sound-wave-bar:nth-child(5) { height: 5px; }
+
+/* Animate waves if unmuted */
+.unmuted .sound-wave-bar {
+  background-color: var(--accent-crimson);
+  animation: bounceWaves 1s ease-in-out infinite alternate;
+}
+
+.unmuted .sound-wave-bar:nth-child(1) { animation-delay: 0.1s; }
+.unmuted .sound-wave-bar:nth-child(2) { animation-delay: 0.4s; }
+.unmuted .sound-wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.unmuted .sound-wave-bar:nth-child(4) { animation-delay: 0.5s; }
+.unmuted .sound-wave-bar:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes bounceWaves {
+  0% { height: 3px; }
+  100% { height: 16px; }
+}
+
+/* ==========================================================================
+   6. PREMIUM OS LOADING SCREEN
+   ========================================================================== */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #050505;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+              visibility 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.loader-terminal-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(rgba(255, 31, 31, 0.005) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 31, 31, 0.005) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+.loader-logo-container {
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 12px;
+  font-weight: 700;
+  color: var(--text-pure);
+  opacity: 0;
+  transform: scale(0.9);
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.loader-logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, rgba(255, 31, 31, 0) 70%);
+  filter: blur(8px);
+  z-index: -1;
+  opacity: 0.8;
+  animation: pulseLogoGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulseLogoGlow {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.95; }
+}
+
+.loader-logs-container {
+  width: 100%;
+  height: 75px;
+  overflow: hidden;
+  background: rgba(13, 13, 13, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  padding: 10px 15px;
+  margin-bottom: 25px;
+  text-align: left;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  position: relative;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.loader-logs-container::before {
+  content: 'SYSTEM INIT CONSOLE';
+  position: absolute;
+  top: 2px;
+  right: 10px;
+  font-size: 0.55rem;
+  letter-spacing: 1px;
+  color: rgba(255, 31, 31, 0.4);
+}
+
+.loader-log-line {
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.loader-log-line.active {
+  color: var(--accent-crimson);
+  text-shadow: 0 0 4px var(--accent-soft-glow);
+}
+
+.loader-progress-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loader-progress-stats {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--text-silver);
+}
+
+.loader-progress-bar-bg {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-progress-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-crimson), #ff5e5e);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* ==========================================================================
+   7. HERO SECTION
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 6%;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.hero-main-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(3.0rem, 9vw, 9.2rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.hero-main-title span span {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(30px);
+  will-change: transform, filter, opacity;
+}
+
+.hero-main-title .word-phantom {
+  color: var(--text-pure);
+}
+
+.hero-main-title .word-studios {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.15) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero-subheading {
+  font-family: var(--font-ui);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: 5px;
+  color: var(--text-silver);
+  text-align: center;
+  margin-bottom: 45px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-btns {
+  display: flex;
+  gap: 25px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Luxury Interactive Glass Buttons */
+.btn-phantom {
+  padding: 16px 36px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-pure);
+  text-decoration: none;
+  background: rgba(15, 15, 15, 0.45);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-phantom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.btn-phantom:hover::before {
+  left: 150%;
+}
+
+.btn-phantom:hover {
+  border-color: rgba(255, 31, 31, 0.4);
+  box-shadow: 0 0 20px rgba(255, 31, 31, 0.12);
+  transform: translateY(-2px);
+}
+
+.btn-phantom.btn-primary {
+  background: rgba(255, 31, 31, 0.1);
+  border-color: rgba(255, 31, 31, 0.35);
+  box-shadow: 
+    0 4px 20px rgba(255, 31, 31, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+.btn-phantom.btn-primary:hover {
+  background: rgba(255, 31, 31, 0.22);
+  border-color: var(--accent-crimson);
+  box-shadow: 
+    0 0 25px var(--accent-glow),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.scroll-text {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.scroll-line-container {
+  width: 1px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line-active {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background: linear-gradient(180deg, var(--accent-crimson), transparent);
+  animation: scrollDownSweep 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes scrollDownSweep {
+  0% { transform: translateY(-30px); }
+  100% { transform: translateY(70px); }
+}
+
+/* ==========================================================================
+   8. NEW SECTION: DIGITAL PHILOSOPHY
+   ========================================================================== */
+.philosophy-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 120px 6%;
+  overflow: hidden;
+  z-index: 10;
+  background-color: var(--bg-deep);
+}
+
+.philosophy-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(255, 31, 31, 0.06) 0%, rgba(0, 0, 0, 0) 75%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.philosophy-text {
+  font-family: var(--font-display);
+  font-size: clamp(2.0rem, 5.2vw, 5.0rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.philosophy-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(15px);
+  transform: scale(0.9) translateY(10px);
+  margin-right: 12px;
+  will-change: opacity, filter, transform;
+}
+
+/* ==========================================================================
+   9. HOLOGRAPHIC SHOWCASE CHAMBER
+   ========================================================================== */
+.showcase-section {
+  position: relative;
+  width: 100%;
+  min-height: 120vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 120px 6%;
+  z-index: 10;
+  background: linear-gradient(180deg, transparent, #090909 30%, #050505 100%);
+}
+
+.showcase-header {
+  text-align: center;
+  margin-bottom: 70px;
+  max-width: 800px;
+}
+
+.showcase-tag {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--accent-crimson);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.showcase-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* 3D Holographic Chamber Styling */
+.showcase-stage-3d {
+  width: 100%;
+  max-width: 1100px;
+  height: 620px;
+  position: relative;
+  perspective: 1800px; /* Enforces luxurious depth */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hologram-volumetric-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.1);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse, rgba(255, 31, 31, 0.15) 0%, rgba(255, 31, 31, 0.02) 45%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The actual 3D tilting container */
+.showcase-chamber-body {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  position: relative;
+  z-index: 5;
+  transition: transform 0.25s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+/* Multi-layered Glass Frames */
+.glass-chamber-plate {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  pointer-events: none;
+  transition: var(--transition-smooth);
+}
+
+/* Deepest background plate */
+.glass-chamber-plate.plate-back {
+  background: rgba(10, 10, 10, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transform: translateZ(-50px);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+/* Floating interface grids and telemetry */
+.glass-chamber-plate.plate-telemetry {
+  border: 1px solid rgba(255, 31, 31, 0.08);
+  background: 
+    linear-gradient(rgba(255,31,31,0.01) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(255,31,31,0.01) 1px, transparent 1px) 0 0 / 20px 20px;
+  transform: translateZ(-20px);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.telemetry-header, .telemetry-footer {
+  display: flex;
+  justify-content: space-between;
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+}
+
+.telemetry-corner {
+  width: 15px;
+  height: 15px;
+  border-color: rgba(255, 31, 31, 0.3);
+  border-style: solid;
+  position: absolute;
+}
+.corner-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+.corner-tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+.corner-bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+.corner-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+/* The Central Video Element Window */
+.glass-chamber-plate.plate-video-wrapper {
+  background: rgba(5, 5, 5, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.9),
+    0 0 40px rgba(255, 31, 31, 0.05),
+    inset 0 1px 2px rgba(255,255,255,0.08);
+  transform: translateZ(10px);
+  overflow: hidden;
+  pointer-events: auto; /* Allow interactions inside */
+}
+
+/* Glass reflection layer on top of video */
+.video-glass-reflection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 50%, rgba(255, 31, 31, 0.02) 100%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.video-holographic-scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(255, 31, 31, 0.08) 50%
+  ), linear-gradient(
+    90deg, 
+    rgba(255, 0, 0, 0.03), 
+    rgba(0, 255, 0, 0.01), 
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3.5px, 3px 100%;
+  z-index: 9;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Video Element */
+.showcase-video-elem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+  filter: contrast(1.05) brightness(0.95);
+  transition: var(--transition-smooth);
+}
+
+/* Cyber Project Placeholder empty states loader styles */
+.placeholder-loader-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+
+.placeholder-loader-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.radar-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-crimson), transparent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: radarScan 2.5s linear infinite;
+}
+
+@keyframes radarScan {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+.loader-circle-spinner {
+  width: 50px;
+  height: 50px;
+  border: 2px solid rgba(255, 31, 31, 0.1);
+  border-top-color: var(--accent-crimson);
+  border-radius: 50%;
+  animation: spinLoader 1s linear infinite;
+  margin-bottom: 20px;
+  box-shadow: 0 0 15px rgba(255, 31, 31, 0.15);
+}
+
+@keyframes spinLoader {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader-status-text {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: var(--accent-crimson);
+  text-shadow: 0 0 8px var(--accent-glow);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  animation: pulseStatus 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulseStatus {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.loader-metric-ticker {
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* Topmost HUD overlay plate */
+.glass-chamber-plate.plate-hud {
+  transform: translateZ(40px);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+/* Holographic Project Info Display */
+.hologram-hud-details {
+  max-width: 480px;
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 31, 31, 0.2);
+  border-radius: 8px;
+  padding: 24px;
+  pointer-events: auto;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 15px rgba(255, 31, 31, 0.06);
+  transform: translateY(0);
+  transition: var(--transition-smooth);
+}
+
+.hud-project-counter {
+  font-family: monospace;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--accent-crimson);
+  text-shadow: 0 0 6px var(--accent-glow);
+  margin-bottom: 8px;
+}
+
+.hud-project-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-pure);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.hud-project-desc {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-silver);
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.placeholder-tech-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.tech-tag-pill {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: var(--text-silver);
+}
+
+.hud-progress-line-container {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hud-progress-line-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 33.33%;
+  height: 100%;
+  background: var(--accent-crimson);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transition: var(--transition-smooth);
+}
+
+/* Control Interfaces inside Chamber HUD */
+.showcase-arrows {
+  position: absolute;
+  right: 35px;
+  bottom: 35px;
+  display: flex;
+  gap: 15px;
+  pointer-events: auto;
+  transform: translateZ(45px);
+}
+
+.showcase-arrow-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-pure);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: var(--transition-elastic);
+}
+
+.showcase-arrow-btn:hover {
+  border-color: var(--glass-border-glow);
+  background-color: rgba(255, 31, 31, 0.08);
+  color: var(--accent-crimson);
+  box-shadow: 
+    0 0 15px var(--accent-soft-glow),
+    inset 0 1px 1px rgba(255,255,255,0.1);
+  transform: scale(1.05);
+}
+
+.showcase-arrow-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  transition: var(--transition-fast);
+}
+
+/* Glitch/Distortion Switch transition class */
+.glitch-active {
+  animation: cinematicGlitch 0.45s steps(3) infinite;
+}
+
+@keyframes cinematicGlitch {
+  0% { transform: scale(1.0) translate(0, 0); filter: hue-rotate(0deg) contrast(1.1); opacity: 0.9; }
+  25% { transform: scale(1.02) translate(-3px, 2px); filter: hue-rotate(90deg) brightness(1.2); opacity: 0.75; }
+  50% { transform: scale(0.98) translate(3px, -1px); filter: saturate(1.8) contrast(1.4); opacity: 0.85; }
+  75% { transform: scale(1.04) translate(-2px, -3px); filter: hue-rotate(180deg) brightness(0.8); opacity: 0.7; }
+  100% { transform: scale(1.0) translate(0, 0); filter: hue-rotate(0deg) contrast(1.1); opacity: 0.95; }
+}
+
+/* ==========================================================================
+   10. NEW SECTION: CREATIVE PROCESS TIMELINE
+   ========================================================================== */
+.process-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 120px 6%;
+  z-index: 10;
+  background-color: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.process-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.process-tag {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--accent-crimson);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.process-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  text-transform: uppercase;
+}
+
+.process-grid-container {
+  width: 100%;
+  max-width: 1100px;
+  position: relative;
+  margin-bottom: 60px;
+}
+
+/* Horizontal line */
+.process-timeline-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  z-index: 1;
+}
+
+.process-timeline-fill {
+  width: 16.66%;
+  height: 100%;
+  background: var(--accent-crimson);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.process-cards-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 5;
+}
+
+.process-step-node {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition-elastic);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.process-step-node:hover {
+  transform: scale(1.08) translateY(-5px);
+  border-color: rgba(255, 31, 31, 0.25);
+  box-shadow: 0 15px 35px rgba(255, 31, 31, 0.06);
+}
+
+.process-step-node.active {
+  border-color: var(--accent-crimson);
+  background: rgba(255, 31, 31, 0.04);
+  box-shadow: 
+    0 0 25px var(--accent-soft-glow),
+    inset 0 0 15px rgba(255, 31, 31, 0.06);
+}
+
+.step-num {
+  font-family: monospace;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  transition: var(--transition-fast);
+}
+
+.active .step-num {
+  color: var(--accent-crimson);
+  text-shadow: 0 0 6px var(--accent-glow);
+}
+
+.step-label {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-silver);
+  text-align: center;
+  max-width: 90px;
+}
+
+/* Detail Display */
+.process-detail-display {
+  width: 100%;
+  max-width: 900px;
+  padding: 35px 40px;
+  border-radius: 12px;
+  text-align: left;
+  position: relative;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.process-detail-hud-top {
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: var(--accent-crimson);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  text-shadow: 0 0 6px var(--accent-glow);
+}
+
+.process-detail-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-pure);
+  margin-bottom: 12px;
+}
+
+.process-detail-desc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-silver);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   11. ABOUT SECTION WITH CYBER STATISTICS
+   ========================================================================== */
+.about-section {
+  position: relative;
+  width: 100%;
+  padding: 140px 6%;
+  z-index: 10;
+  background-color: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-grid {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.about-intro-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 30px;
+}
+
+.about-para {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 300;
+  color: var(--text-silver);
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.about-tagline {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--accent-crimson);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-tagline::before {
+  content: '';
+  width: 25px;
+  height: 1px;
+  background-color: var(--accent-crimson);
+  box-shadow: 0 0 5px var(--accent-glow);
+}
+
+/* Interactive volumetric stats cards */
+.about-stats-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.stat-card {
+  perspective: 1000px;
+}
+
+.stat-card-inner {
+  height: 200px;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: border-color 0.4s, box-shadow 0.4s;
+  cursor: pointer;
+}
+
+.stat-glow-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-crimson);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.stat-number-wrap {
+  transform: translateZ(30px);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--text-pure);
+  text-shadow: 0 0 10px rgba(255,255,255,0.08);
+}
+
+.stat-number.glow-active {
+  color: var(--accent-crimson);
+  text-shadow: 0 0 15px var(--accent-glow);
+}
+
+.stat-label {
+  transform: translateZ(20px);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-silver);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   12. NEW SECTION: INTERACTIVE SKILLS DASHBOARD SUBSYSTEMS
+   ========================================================================== */
+.skills-dashboard-section {
+  position: relative;
+  width: 100%;
+  padding: 120px 6%;
+  z-index: 10;
+  background-color: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skills-dashboard-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.skills-tag {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--accent-crimson);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.skills-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  text-transform: uppercase;
+}
+
+.skills-console-grid {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.skills-menu-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* High fidelity pills in menu */
+.skills-console-pill {
+  width: 100%;
+  padding: 20px 25px;
+  background: rgba(13, 13, 13, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-silver);
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.skills-console-pill:hover {
+  background: rgba(255, 31, 31, 0.04);
+  border-color: rgba(255, 31, 31, 0.25);
+  border-left-color: var(--accent-crimson);
+  color: var(--text-pure);
+  box-shadow: 0 5px 15px rgba(255, 31, 31, 0.04);
+}
+
+.skills-console-pill.active {
+  background: rgba(255, 31, 31, 0.08);
+  border-color: rgba(255, 31, 31, 0.45);
+  border-left-color: var(--accent-crimson);
+  color: var(--accent-crimson);
+  text-shadow: 0 0 6px var(--accent-glow);
+  box-shadow: 
+    0 0 20px rgba(255, 31, 31, 0.06),
+    inset 0 0 10px rgba(255, 31, 31, 0.04);
+}
+
+/* Screen Panel for console */
+.skills-screen-column {
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+.console-screen-hud {
+  display: flex;
+  justify-content: space-between;
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+  margin-bottom: 25px;
+}
+
+.console-screen-hud span:nth-child(2) {
+  color: var(--accent-crimson);
+  text-shadow: 0 0 6px var(--accent-glow);
+}
+
+.skills-tab-content-container {
+  flex-grow: 1;
+  position: relative;
+  width: 100%;
+}
+
+.skill-tab-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: opacity 0.5s, transform 0.5s, visibility 0.5s;
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-tab-content.active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.tab-paragraph {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-silver);
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+.tab-sub-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-pure);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* SUB TAB SPECIFICS */
+/* 1. WebGL tab rotating mesh mockup */
+.tab-layout-grid-webgl {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.webgl-mock-panel {
+  width: 240px;
+  height: 200px;
+  background: rgba(5, 5, 5, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.webgl-metrics-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-hud-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: var(--text-silver);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+  padding-bottom: 4px;
+}
+
+.metric-hud-row span:nth-child(1) {
+  color: var(--text-muted);
+}
+
+.active-neon {
+  color: var(--accent-crimson);
+  text-shadow: 0 0 6px var(--accent-glow);
+}
+
+/* 2. Motion Timeline mockup */
+.tab-layout-motion {
+  display: flex;
+  flex-direction: column;
+}
+
+.motion-timeline-mock {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: rgba(5, 5, 5, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.timeline-mock-track {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.track-info {
+  display: flex;
+  justify-content: space-between;
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.track-timeline-line {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.track-fill {
+  height: 100%;
+  background: var(--accent-crimson);
+  box-shadow: 0 0 6px var(--accent-glow);
+  width: 0%;
+}
+
+/* Keyframe timelines sweep variables */
+.unmuted .track-fill.fill-1 { animation: sweepTimeline 2.5s linear infinite; }
+.unmuted .track-fill.fill-2 { animation: sweepTimeline 1.8s linear infinite; }
+.unmuted .track-fill.fill-3 { animation: sweepTimeline 3.2s linear infinite; }
+
+@keyframes sweepTimeline {
+  0% { width: 0%; }
+  50% { width: 100%; }
+  100% { width: 0%; }
+}
+
+/* 3. Luxury Branding Preview mockup */
+.tab-layout-branding {
+  display: flex;
+  flex-direction: column;
+}
+
+.branding-mock-grid {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 30px;
+  background: rgba(5, 5, 5, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.luxury-serif-sample {
+  font-family: 'Syncopate', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: 12px;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff;
+  background: linear-gradient(135deg, #ffffff 40%, rgba(255,255,255,0.05) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.luxury-sans-sample {
+  font-family: monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--accent-crimson);
+  text-shadow: 0 0 6px var(--accent-glow);
+}
+
+.brand-preview-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.color-swatch-glow {
+  width: 100%;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.swatch-red {
+  background: var(--accent-crimson);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+.swatch-silver { background: #d2d2d7; }
+.swatch-graphite { background: #0d0d0d; }
+
+/* 4. UI/UX Blueprint crosshairs mockup */
+.tab-layout-uiux {
+  display: flex;
+  flex-direction: column;
+}
+
+.uiux-blueprint-map {
+  width: 100%;
+  height: 180px;
+  background: rgba(5, 5, 5, 0.7);
+  border: 1px dashed rgba(255, 31, 31, 0.15);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.blueprint-crosshair-target {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 31, 31, 0.3);
+  border-radius: 50%;
+}
+
+.blueprint-crosshair-target::before, .blueprint-crosshair-target::after {
+  content: '';
+  position: absolute;
+  background-color: rgba(255, 31, 31, 0.3);
+}
+
+.blueprint-crosshair-target::before {
+  top: 50%; left: -10px; width: 60px; height: 1px;
+}
+.blueprint-crosshair-target::after {
+  left: 50%; top: -10px; width: 1px; height: 60px;
+}
+
+.blueprint-grid-telemetry {
+  position: absolute;
+  bottom: 12px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  font-family: monospace;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.blueprint-aperture-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(rgba(255, 31, 31, 0.05) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(255, 31, 31, 0.05) 50%, transparent 50%);
+  background-size: 100% 40px, 40px 100%;
+}
+
+/* 5. High End Engineering log printer */
+.tab-layout-engineering {
+  display: flex;
+  flex-direction: column;
+}
+
+.engineering-console-logs {
+  width: 100%;
+  height: 160px;
+  background: rgba(5, 5, 5, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  padding: 15px;
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  overflow-y: hidden;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.engineering-log-row {
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.engineering-log-row.accent {
+  color: var(--accent-crimson);
+  text-shadow: 0 0 4px var(--accent-soft-glow);
+}
+
+/* 6. Audio Wave Visualizer mockup */
+.tab-layout-audio {
+  display: flex;
+  flex-direction: column;
+}
+
+.audio-wave-visualizer {
+  width: 100%;
+  height: 120px;
+  background: rgba(5, 5, 5, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 30px;
+}
+
+.wave-visual-bar {
+  width: 4px;
+  height: 15px;
+  background-color: var(--text-muted);
+  border-radius: 2px;
+  transition: height 0.3s, background-color 0.3s;
+}
+
+.unmuted .wave-visual-bar {
+  background-color: var(--accent-crimson);
+  animation: visualOscillate 0.8s ease-in-out infinite alternate;
+}
+
+.unmuted .wave-visual-bar:nth-child(1) { animation-delay: 0.1s; height: 18px; }
+.unmuted .wave-visual-bar:nth-child(2) { animation-delay: 0.3s; height: 42px; }
+.unmuted .wave-visual-bar:nth-child(3) { animation-delay: 0.5s; height: 26px; }
+.unmuted .wave-visual-bar:nth-child(4) { animation-delay: 0.2s; height: 60px; }
+.unmuted .wave-visual-bar:nth-child(5) { animation-delay: 0.4s; height: 12px; }
+.unmuted .wave-visual-bar:nth-child(6) { animation-delay: 0.6s; height: 35px; }
+.unmuted .wave-visual-bar:nth-child(7) { animation-delay: 0.1s; height: 50px; }
+.unmuted .wave-visual-bar:nth-child(8) { animation-delay: 0.3s; height: 20px; }
+.unmuted .wave-visual-bar:nth-child(9) { animation-delay: 0.5s; height: 8px; }
+.unmuted .wave-visual-bar:nth-child(10) { animation-delay: 0.2s; height: 22px; }
+
+@keyframes visualOscillate {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1.3); }
+}
+
+/* ==========================================================================
+   13. NEW SECTION: TECHNOLOGY STACK GRID
+   ========================================================================== */
+.tech-stack-section {
+  position: relative;
+  width: 100%;
+  padding: 140px 6%;
+  z-index: 10;
+  background-color: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tech-stack-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.tech-tag {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--accent-crimson);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.tech-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  text-transform: uppercase;
+}
+
+.tech-grid {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.tech-card {
+  height: 250px;
+  padding: 35px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+  cursor: pointer;
+}
+
+.tech-card:hover {
+  transform: translateY(-8px);
+}
+
+.tech-card-glow {
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--accent-soft-glow) 0%, rgba(255, 31, 31, 0) 70%);
+  filter: blur(15px);
+  pointer-events: none;
+  opacity: 0.4;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.tech-card:hover .tech-card-glow {
+  opacity: 0.9;
+  transform: scale(1.3);
+}
+
+.tech-icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-pure);
+  margin-bottom: 25px;
+  transition: var(--transition-fast);
+}
+
+.tech-card:hover .tech-icon-wrap {
+  background: rgba(255, 31, 31, 0.08);
+  border-color: rgba(255, 31, 31, 0.35);
+  color: var(--accent-crimson);
+  box-shadow: 0 0 10px var(--accent-soft-glow);
+}
+
+.tech-card-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-pure);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.tech-card-desc {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-silver);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   14. NEW SECTION: IMMERSIVE STATEMENTS (QUOTE SCREEN)
+   ========================================================================== */
+.quote-statement-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 10%;
+  overflow: hidden;
+  z-index: 10;
+  background-color: var(--bg-deep);
+}
+
+.quote-ambient-light {
+  position: absolute;
+  width: 800px;
+  height: 450px;
+  background: radial-gradient(ellipse, rgba(255, 31, 31, 0.06) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.quote-text {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.8vw, 6.0rem);
+  font-weight: 400;
+  letter-spacing: -2px;
+  text-align: center;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+  background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.05) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  filter: blur(20px);
+  transform: scale(0.92);
+}
+
+/* ==========================================================================
+   15. FOOTER: SYSTEM CONTROL TERMINAL
+   ========================================================================== */
+footer {
+  position: relative;
+  width: 100%;
+  padding: 90px 6% 40px;
+  z-index: 10;
+  background: linear-gradient(180deg, #050505 0%, #0d0d0d 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.footer-ambient {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 250px;
+  background: radial-gradient(ellipse, rgba(255, 31, 31, 0.08) 0%, rgba(255, 31, 31, 0.0) 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.footer-grid {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  position: relative;
+  z-index: 5;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 10px;
+  color: var(--text-pure);
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.footer-tagline {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-silver);
+  max-width: 380px;
+  line-height: 1.5;
+  margin-bottom: 35px;
+}
+
+.footer-links-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-links-block h4 {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--accent-crimson);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-shadow: 0 0 6px var(--accent-glow);
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-link-item a {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-silver);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  cursor: pointer;
+  display: inline-block;
+}
+
+.footer-link-item a:hover {
+  color: var(--text-pure);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+  transform: translateX(4px);
+}
+
+/* System telemetry board in footer */
+.footer-system-telemetry {
+  width: 100%;
+  max-width: 1100px;
+  margin: 60px auto 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 5;
+}
+
+.telemetry-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-pulse {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-crimson);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-glow);
+  animation: nodePulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes nodePulse {
+  0% { transform: scale(0.8); opacity: 0.4; box-shadow: 0 0 4px var(--accent-glow); }
+  100% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 10px var(--accent-glow); }
+}
+
+/* ==========================================================================
+   16. ULTRA-PREMIUM RESPONSIVE RULES (Adaptive Mobile System)
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .showcase-stage-3d {
+    height: 520px;
+  }
+  .skills-console-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen Internet and (max-width: 900px) {
+  .process-timeline-line {
+    display: none;
+  }
+  .process-cards-wrap {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .process-step-node {
+    width: 100%;
+    max-width: 320px;
+    height: 70px;
+    border-radius: 6px;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0 30px;
+    gap: 20px;
+  }
+  .step-num { margin-bottom: 0; }
+  .step-label { text-align: left; }
+}
+
+@media screen and (max-width: 768px) {
+  header {
+    padding: 20px 5%;
+  }
+  
+  .hero-section {
+    padding: 100px 5% 50px;
+  }
+  
+  .hero-main-title {
+    font-size: 3.2rem;
+    letter-spacing: -1px;
+  }
+  
+  .hero-subheading {
+    letter-spacing: 2.5px;
+    font-size: 0.9rem;
+  }
+  
+  .hero-btns {
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+    gap: 15px;
+  }
+  
+  .btn-phantom {
+    width: 100%;
+    text-align: center;
+    padding: 14px 28px;
+  }
+
+  .showcase-stage-3d {
+    height: 400px;
+    perspective: 1200px;
+  }
+  
+  .glass-chamber-plate.plate-hud {
+    padding: 15px;
+    transform: translateZ(25px);
+  }
+  
+  .hologram-hud-details {
+    padding: 15px;
+  }
+  
+  .hud-project-name {
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+  }
+  
+  .hud-project-desc {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+  
+  .showcase-arrows {
+    right: 15px;
+    bottom: 15px;
+    gap: 10px;
+  }
+  
+  .showcase-arrow-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .about-stats-col {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  
+  .stat-card-inner {
+    height: 140px;
+    padding: 20px;
+  }
+
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-links-col {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .footer-system-telemetry {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .tab-layout-grid-webgl {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .webgl-mock-panel {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+  </style>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap');
+
+    /* Главный заголовок строго по центру */
+    .hero-section {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+      min-height: 100vh !important;
+      width: 100% !important;
+      padding: 0 20px !important;
+      box-sizing: border-box !important;
+      position: relative !important;
+    }
+
+    .hero-main-title {
+      text-align: center !important;
+      width: 100% !important;
+      display: block !important;
+      margin: 0 auto 25px auto !important;
+    }
+
+    /* Пульсирующая гранатовая анимация */
+    @keyframes garnetPulse {
+      0%, 100% { color: #5a0202; text-shadow: 0 0 2px rgba(90,2,2,0.3); }
+      45% { color: #9a0404; text-shadow: 0 0 8px rgba(154,4,4,0.5); }
+      50% { color: #ff1f1f; text-shadow: 0 0 15px #ff1f1f, 0 0 30px #ff1f1f; }
+      55% { color: #9a0404; text-shadow: 0 0 8px rgba(154,4,4,0.5); }
+    }
+
+    .pulsing-garnet {
+      animation: garnetPulse 4.5s infinite ease-in-out;
+      font-weight: 500;
+      letter-spacing: 3px;
+    }
+
+    /* Премиальные шрифты Syncopate */
+    .philosophy-text, .quote-text {
+      font-family: 'Syncopate', sans-serif !important;
+      font-weight: 700 !important;
+      letter-spacing: 4px !important;
+      line-height: 1.6 !important;
+      text-transform: uppercase !important;
+    }
+    
+    .quote-text {
+      letter-spacing: 8px !important;
+    }
+
+    /* Премиальная светлая сай-фай тема */
+    body.light-theme {
+      --bg-deep: #f2f2f7 !important;
+      --bg-graphite: #e5e5ea !important;
+      --bg-card: rgba(229, 229, 234, 0.65) !important;
+      --text-pure: #0A0A0C !important;
+      --text-silver: #1C1C1E !important;
+      --text-muted: #8E8E93 !important;
+      --glass-border: rgba(0, 0, 0, 0.1) !important;
+    }
+
+    body.light-theme .liquid-glass,
+    body.light-theme .phantom-control-panel,
+    body.light-theme .tech-card,
+    body.light-theme .process-detail-display,
+    body.light-theme .hologram-hud-details,
+    body.light-theme .stat-card-inner {
+      background: rgba(255, 255, 255, 0.7) !important;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      color: #0A0A0C !important;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.05) !important;
+    }
+
+    body.light-theme .philosophy-word,
+    body.light-theme .hero-main-title,
+    body.light-theme .about-title,
+    body.light-theme .showcase-title,
+    body.light-theme .process-title,
+    body.light-theme .skills-title,
+    body.light-theme .tech-title,
+    body.light-theme .tech-card-name,
+    body.light-theme .quote-text,
+    body.light-theme .step-label,
+    body.light-theme .step-num,
+    body.light-theme .scroll-text {
+      color: #0A0A0C !important;
+    }
+
+    body.light-theme header {
+      background: rgba(242, 242, 247, 0.85) !important;
+    }
+    
+    body.light-theme footer {
+      background: #e5e5ea !important;
+    }
+    
+    body.light-theme .btn-phantom {
+      border-color: rgba(0, 0, 0, 0.15) !important;
+      color: #0A0A0C !important;
+    }
+    body.light-theme .btn-phantom.btn-primary {
+      background: #0A0A0C !important;
+      color: #FFFFFF !important;
+    }
+
+    body.light-theme .skills-console-pill {
+      background: rgba(0, 0, 0, 0.03) !important;
+      color: #8E8E93 !important;
+      border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    }
+
+    body.light-theme .skills-console-pill.active {
+      background: #0A0A0C !important;
+      color: #FFFFFF !important;
+    }
+    
+    .header-theme-switcher {
+      display: flex;
+      gap: 15px;
+      margin-left: auto;
+      margin-right: 20px;
+    }
+    
+    .theme-btn-header {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+      padding: 0;
+      display: flex;
+      align-items: center;
+    }
+    
+    .theme-btn-header:hover, .theme-btn-header.active {
+      opacity: 1;
+      color: var(--accent-crimson);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. OS LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-terminal-grid"></div>
+    <div class="loader-content">
+      <div class="loader-logo-container">
+        <div class="loader-logo" id="loader-logo">PHANTOM</div>
+        <div class="loader-logo-glow"></div>
+      </div>
+      <div class="loader-logs-container" id="loader-logs"></div>
+      <div class="loader-progress-wrap">
+        <div class="loader-progress-stats">
+          <span>ЗАГРУЗКА СИСТЕМЫ</span>
+          <span id="loader-percentage">00%</span>
+        </div>
+        <div class="loader-progress-bar-bg">
+          <div class="loader-progress-bar-fill" id="loader-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. INTERACTIVE HEADER -->
+  <header>
+    <a href="#" class="header-logo" id="logo-trigger">
+      PHAN<span class="logo-accent logo-pulse-t">T</span>OM
+    </a>
+    
+    <div class="header-theme-switcher" id="header-theme-switcher">
+      <button class="theme-btn-header active magnetic-target" data-theme="dark" id="theme-dark-btn" aria-label="Тёмная тема">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="theme-btn-header magnetic-target" data-theme="light" id="theme-light-btn" aria-label="Светлая тема">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. BACKGROUND SCENE LAYERS -->
+  <div class="scene-container" id="three-bg-container">
+    <div class="radial-vignette"></div>
+    <div class="cyber-grid-overlay"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- 4. MAIN CONTENT WRAPPER -->
+  <div id="app">
+    
+    <section class="hero-section" id="hero">
+      <h1 class="hero-main-title" id="hero-title">
+        <span class="word-phantom">
+          <span>P</span><span>H</span><span>A</span><span>N</span><span class="logo-accent logo-pulse-t">T</span><span>O</span><span>M</span>
+        </span><br>
+        <span class="word-studios">
+          <span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span><span>S</span>
+        </span>
+      </h1>
+      
+      <p class="hero-subheading pulsing-garnet" id="hero-subtext">За гранью обычного веб-дизайна.</p>
+      
+      <div class="hero-btns" id="hero-buttons">
+        <a href="#showcase" class="btn-phantom btn-primary magnetic-target" id="btn-showcase">Голографический стенд</a>
+        <a href="#process" class="btn-phantom magnetic-target" id="btn-process">Рабочий процесс</a>
+        <a href="#about" class="btn-phantom magnetic-target" id="btn-about">О нас</a>
+      </div>
+      
+      <div class="hero-scroll-indicator" id="scroll-indicator">
+        <span class="scroll-text">Прокрутите для инициализации</span>
+        <div class="scroll-line-container">
+          <div class="scroll-line-active"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="philosophy-section" id="philosophy">
+      <div class="philosophy-ambient-glow"></div>
+      <div class="philosophy-content">
+        <h2 class="philosophy-text" id="philosophy-text">
+          МЫ НЕ ПРОСТО СТРОИМ САЙТЫ. <span class="red-glow-text">МЫ СОЗДАЕМ ЦИФРОВЫЕ ВПЕЧАТЛЕНИЯ.</span>
+        </h2>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="showcase">
+      <div class="showcase-header">
+        <div class="showcase-tag">ДЕМОНСТРАЦИОННЫЙ ДВИЖОК</div>
+        <h2 class="showcase-title">ГОЛОГРАФИЧЕСКИЙ СТЕНД</h2>
+      </div>
+
+      <div class="showcase-stage-3d">
+        <div class="hologram-volumetric-light"></div>
+        
+        <div class="showcase-chamber-body" id="showcase-chamber">
+          <div class="glass-chamber-plate plate-back"></div>
+          
+          <div class="glass-chamber-plate plate-telemetry">
+            <div class="telemetry-header">
+              <span>DECK_STATUS: ДИНАМИКА_ГОТОВА</span>
+              <span>REFRESH_RATE: 60FPS</span>
+            </div>
+            <div class="telemetry-corner corner-tl"></div>
+            <div class="telemetry-corner corner-tr"></div>
+            <div class="telemetry-corner corner-bl"></div>
+            <div class="telemetry-corner corner-br"></div>
+            <div class="telemetry-footer">
+              <span>SYSTEM: PHANTOM.EXPANDABLE_CORE</span>
+              <span>DOCK_SLOTS: 03</span>
+            </div>
+          </div>
+          
+          <div class="glass-chamber-plate plate-video-wrapper" id="video-wrapper">
+            <div class="video-glass-reflection"></div>
+            <div class="video-holographic-scanlines"></div>
+            <video class="showcase-video-elem" id="showcase-video" autoplay loop muted playsinline>
+              <source src="showcase.mp4" type="video/mp4">
+            </video>
+            <div class="placeholder-loader-overlay" id="placeholder-loader">
+              <div class="radar-scan-line"></div>
+              <div class="loader-circle-spinner"></div>
+              <div class="loader-status-text" id="loader-status-text">SYS_LINK // ГОТОВ К ПОДКЛЮЧЕНИЮ</div>
+            </div>
+          </div>
+          
+          <div class="glass-chamber-plate plate-hud">
+            <div class="hologram-hud-details liquid-glass" id="project-card">
+              <div class="hud-project-counter" id="project-counter">СЛОТ_ДОКА // 01</div>
+              <h3 class="hud-project-name" id="project-name">СЛОТ_ДОКА_ПУСТ</h3>
+              <p class="hud-project-desc" id="project-desc">Это динамичный высокотехнологичный фрейм-плейсхолдер. Сюда можно будет легко вставить живые HTML-файлы, интерактивные WebGL-демо или видеопрезентации.</p>
+              <div class="placeholder-tech-tags" id="project-tags">
+                <span class="tech-tag-pill">WebGL</span>
+                <span class="tech-tag-pill">GSAP</span>
+                <span class="tech-tag-pill">HTML5</span>
+              </div>
+              <div class="hud-progress-line-container">
+                <div class="hud-progress-line-fill" id="project-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="showcase-arrows">
+            <button class="showcase-arrow-btn magnetic-target" id="prev-btn" aria-label="Предыдущий проект">
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button class="showcase-arrow-btn magnetic-target" id="next-btn" aria-label="Следующий проект">
+              <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section" id="process">
+      <div class="process-header">
+        <div class="process-tag">МЕТОДОЛОГИЯ</div>
+        <h2 class="process-title">РАБОЧИЙ ПРОЦЕСС</h2>
+      </div>
+      
+      <div class="process-grid-container">
+        <div class="process-timeline-line">
+          <div class="process-timeline-fill" id="process-timeline-fill"></div>
+        </div>
+        
+        <div class="process-cards-wrap" id="process-cards-wrap">
+          <div class="process-step-node active magnetic-target" data-step="0">
+            <div class="step-num">01</div>
+            <div class="step-label">ИССЛЕДОВАНИЕ</div>
+          </div>
+          <div class="process-step-node magnetic-target" data-step="1">
+            <div class="step-num">02</div>
+            <div class="step-label">АРТ-ДИРЕКШН</div>
+          </div>
+          <div class="process-step-node magnetic-target" data-step="2">
+            <div class="step-num">03</div>
+            <div class="step-label">АНИМАЦИЯ</div>
+          </div>
+          <div class="process-step-node magnetic-target" data-step="3">
+            <div class="step-num">04</div>
+            <div class="step-label">РАЗРАБОТКА</div>
+          </div>
+          <div class="process-step-node magnetic-target" data-step="4">
+            <div class="step-num">05</div>
+            <div class="step-label">ОПТИМИЗАЦИЯ</div>
+          </div>
+          <div class="process-step-node magnetic-target" data-step="5">
+            <div class="step-num">06</div>
+            <div class="step-label">ЗАПУСК</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="process-detail-display liquid-glass" id="process-detail-display">
+        <div class="process-detail-hud-top">SYS_FLOW // АКТИВНЫЙ_МОДУЛЬ</div>
+        <h3 class="process-detail-name" id="process-detail-name">ИССЛЕДОВАНИЕ</h3>
+        <p class="process-detail-desc" id="process-detail-desc">Глубокое погружение в экосистему бренда. Проведение технического аудита, определение креативных целей и подготовка голографических основ дизайна.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-grid">
+        <div class="about-intro-col">
+          <h2 class="about-title">МЫ — PHANTOM.</h2>
+          <p class="about-para">Мы находимся на стыке прогрессивной моушен-графики, сложного креативного инжиниринга и высококонтрастного премиального арт-дирекшна.</p>
+          <p class="about-para" style="font-size: 0.95rem; opacity: 0.85;">Мы не создаем шаблонные сайты. Мы проектируем цифровой кинематографический опыт, высокотехнологичные системы WebGL и полностью иммерсивные научно-фантастические интерфейсы, призванные поражать, впечатлять и доминировать на рынке.</p>
+          <div class="about-tagline">4+ ГОДА ЦИФРОВОЙ РЕВОЛЮЦИИ</div>
+        </div>
+        
+        <div class="about-stats-col">
+          <div class="stat-card" id="stat-card-1">
+            <div class="stat-card-inner liquid-glass">
+              <div class="stat-glow-indicator"></div>
+              <div class="stat-number-wrap"><div class="stat-number" data-target="100">0</div></div>
+              <div class="stat-label">Выпущенных проектов</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-card-2">
+            <div class="stat-card-inner liquid-glass">
+              <div class="stat-glow-indicator"></div>
+              <div class="stat-number-wrap"><div class="stat-number glow-active" data-target="4">0</div></div>
+              <div class="stat-label">Лет опыта и силы</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-card-3">
+            <div class="stat-card-inner liquid-glass">
+              <div class="stat-glow-indicator"></div>
+              <div class="stat-number-wrap"><div class="stat-number" data-target="24">0</div></div>
+              <div class="stat-label">Наград Awwwards и отличий</div>
+            </div>
+          </div>
+          <div class="stat-card" id="stat-card-4">
+            <div class="stat-card-inner liquid-glass">
+              <div class="stat-glow-indicator"></div>
+              <div class="stat-number-wrap"><div class="stat-number glow-active" data-target="60">0</div></div>
+              <div class="stat-label">Целевая частота кадров</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-dashboard-section" id="skills-dashboard">
+      <div class="skills-dashboard-header">
+        <div class="skills-tag">ПОДСИСТЕМЫ КОНСОЛИ</div>
+        <h2 class="skills-title">ОПЕРАЦИОННОЕ ЯДРО</h2>
+      </div>
+      
+      <div class="skills-console-grid">
+        <div class="skills-menu-column">
+          <button class="skills-console-pill active magnetic-target" data-tab="webgl">3D WebGL / Three.js</button>
+          <button class="skills-console-pill magnetic-target" data-tab="motion">Архитектура движения</button>
+          <button class="skills-console-pill magnetic-target" data-tab="branding">Премиальный брендинг</button>
+          <button class="skills-console-pill magnetic-target" data-tab="uiux">UI/UX Арт-дирекшн</button>
+          <button class="skills-console-pill magnetic-target" data-tab="engineering">Высокотехнологичная разработка</button>
+          <button class="skills-console-pill magnetic-target" data-tab="audio">Процедурное аудио Web Audio</button>
+        </div>
+        
+        <div class="skills-screen-column liquid-glass" id="skills-console-screen">
+          <div class="console-screen-hud">
+            <span>МОДУЛЬ_СИСТЕМЫ // АКТИВЕН</span>
+            <span id="console-subsystem-id">CORE_WEBGL_3D</span>
+          </div>
+          
+          <div class="skills-tab-content-container" id="skills-tab-content">
+            <div class="skill-tab-content active" id="tab-webgl">
+              <div class="tab-layout-grid-webgl">
+                <div class="webgl-mock-panel"><canvas id="webgl-mock-canvas"></canvas></div>
+                <div class="webgl-metrics-panel">
+                  <div class="metric-hud-row"><span>РАЗРЕШЕНИЕ_СЕТКИ:</span> <span>1024x1024</span></div>
+                  <div class="metric-hud-row"><span>КОЛИЧЕСТВО_ЧАСТИЦ:</span> <span>1200</span></div>
+                  <div class="metric-hud-row"><span>КОНВЕЙЕР_ШЕЙДЕРОВ:</span> <span class="active-neon">DYNAMIC_VERTEX</span></div>
+                  <div class="metric-hud-row"><span>ВРЕМЯ_РЕНДЕРА:</span> <span>0.8ms</span></div>
+                  <p class="tab-paragraph">Рендеринг интерактивных архитектур WebGL, кастомных шейдеров и динамики жидкостей.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="skill-tab-content" id="tab-motion">
+              <div class="tab-layout-motion">
+                <h4 class="tab-sub-title">ХОРЕОГРАФИЧЕСКИЙ РЕДАКТОР GSAP</h4>
+                <div class="motion-timeline-mock">
+                  <div class="timeline-mock-track">
+                    <div class="track-info"><span>CAM_FLOAT_Z</span><span>1200ms</span></div>
+                    <div class="track-timeline-line"><div class="track-fill fill-1"></div></div>
+                  </div>
+                </div>
+                <p class="tab-paragraph">Применение точных кривых сглаживания и триггеров на основе инерции.</p>
+              </div>
+            </div>
+
+            <div class="skill-tab-content" id="tab-branding">
+              <p class="tab-paragraph">Синтез швейцарских архитектурных сеток, утонченных типографических иерархий и гармоничных цветовых палитр.</p>
+            </div>
+            <div class="skill-tab-content" id="tab-uiux">
+              <p class="tab-paragraph">Проектирование эргономичных, футуристичных и высокоадаптивных пользовательских интерфейсов.</p>
+            </div>
+            <div class="skill-tab-content" id="tab-engineering">
+              <div class="engineering-console-logs" id="engineering-console-logs"></div>
+            </div>
+            <div class="skill-tab-content" id="tab-audio">
+              <p class="tab-paragraph">Генерация глубокого иммерсивного процедурного звука в реальном времени.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-stack-section" id="tech-stack">
+      <div class="tech-stack-header">
+        <div class="tech-tag">АРХИТЕКТУРА ТЕХНОЛОГИЙ</div>
+        <h2 class="tech-title">МАШИННОЕ ОТДЕЛЕНИЕ</h2>
+      </div>
+      
+      <div class="tech-grid">
+        <div class="tech-card liquid-glass" id="tech-gsap">
+          <div class="tech-card-glow"></div><div class="tech-icon-wrap">GS</div>
+          <h3 class="tech-card-name">GSAP</h3>
+          <p class="tech-card-desc">Элитная визуальная хореография на базе таймлайнов, динамика прокрутки и аппаратное ускорение анимаций.</p>
+        </div>
+        <div class="tech-card liquid-glass" id="tech-three">
+          <div class="tech-card-glow"></div><div class="tech-icon-wrap">T3</div>
+          <h3 class="tech-card-name">THREE.JS</h3>
+          <p class="tech-card-desc">Продвинутый движок WebGL, обеспечивающий кастомное 3D-освещение.</p>
+        </div>
+        <div class="tech-card liquid-glass" id="tech-webgl">
+          <div class="tech-card-glow"></div><div class="tech-icon-wrap">GL</div>
+          <h3 class="tech-card-name">WEBGL</h3>
+          <p class="tech-card-desc">Прямая обработка на уровне GPU для симуляции жидкостей и частиц.</p>
+        </div>
+        <div class="tech-card liquid-glass" id="tech-lenis">
+          <div class="tech-card-glow"></div><div class="tech-icon-wrap">LE</div>
+          <h3 class="tech-card-name">LENIS</h3>
+          <p class="tech-card-desc">Невероятно плавный движок инерционного скроллинга.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-statement-section" id="quote-statement">
+      <div class="quote-ambient-light"></div>
+      <h2 class="quote-text" id="quote-reveal-text">БУДУЩЕЕ ЦИФРОВОГО ОПЫТА.</h2>
+    </section>
+
+    <footer>
+      <div class="footer-ambient"></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">PHANTOM</div>
+          <p class="footer-tagline">Создаем цифровые пространства, которые невозможно забыть.</p>
+          <p style="font-family: monospace; font-size: 0.65rem; color: var(--text-muted);">© 2026 PHANTOM STUDIOS INC. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    /**
+ * PHANTOM STUDIOS — Digital Audio Experience Engine
+ * Synthesizes next-generation sci-fi sound effects using Web Audio API.
+ * 100% offline, zero assets required, fully procedural and GPU/CPU optimized.
+ */
+
+class PhantomSoundSystem {
+  constructor() {
+    this.ctx = null;
+    this.isMuted = true;
+    this.droneOsc1 = null;
+    this.droneOsc2 = null;
+    this.droneLfo = null;
+    this.droneGain = null;
+    this.masterGain = null;
+    this.reverbNode = null;
+  }
+
+  // Initialize Web Audio Context on first interaction
+  init() {
+    if (this.ctx) return;
+    
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioContextClass();
+      
+      // Setup Master Gain
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.setValueAtTime(0, this.ctx.currentTime);
+      this.masterGain.connect(this.ctx.destination);
+      
+      // Create Reverb / Delay Convolver Approximation for holographic spaces
+      this.setupSpaceReverb();
+
+      // Start Deep Ambient Drone
+      this.startAmbientDrone();
+      
+      console.log("Phantom Sound System Initialized Successfully.");
+    } catch (e) {
+      console.warn("Web Audio API not supported in this browser:", e);
+    }
+  }
+
+  // Set up a simple synthetic feedback delay for metallic reflections
+  setupSpaceReverb() {
+    this.delayNode = this.ctx.createDelay(1.0);
+    this.delayGain = this.ctx.createGain();
+    
+    this.delayNode.delayTime.setValueAtTime(0.24, this.ctx.currentTime);
+    this.delayGain.gain.setValueAtTime(0.3, this.ctx.currentTime); // feedback amount
+    
+    // Connect delay loop
+    this.delayNode.connect(this.delayGain);
+    this.delayGain.connect(this.delayNode);
+    
+    // Connect delay to master
+    this.delayNode.connect(this.masterGain);
+  }
+
+  // Start deep atmospheric drone
+  startAmbientDrone() {
+    if (!this.ctx) return;
+
+    // Sub-bass sine drone
+    this.droneOsc1 = this.ctx.createOscillator();
+    this.droneOsc1.type = 'sine';
+    this.droneOsc1.frequency.setValueAtTime(55.0, this.ctx.currentTime); // A1 note
+
+    // Deep warm triangle drone
+    this.droneOsc2 = this.ctx.createOscillator();
+    this.droneOsc2.type = 'triangle';
+    this.droneOsc2.frequency.setValueAtTime(55.3, this.ctx.currentTime); // Slightly detuned
+
+    // Lowpass filter for deep warmth
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(110.0, this.ctx.currentTime);
+    filter.Q.setValueAtTime(1.5, this.ctx.currentTime);
+
+    // LFO to modulate the filter frequency for swelling effects
+    this.droneLfo = this.ctx.createOscillator();
+    this.droneLfo.type = 'sine';
+    this.droneLfo.frequency.setValueAtTime(0.08, this.ctx.currentTime); // 12 seconds per sweep
+    
+    const lfoGain = this.ctx.createGain();
+    lfoGain.gain.setValueAtTime(30.0, this.ctx.currentTime); // Sweep by 30Hz
+
+    // Drone Gain
+    this.droneGain = this.ctx.createGain();
+    this.droneGain.gain.setValueAtTime(0.18, this.ctx.currentTime); // Subtle volume
+
+    // Connections
+    this.droneOsc1.connect(filter);
+    this.droneOsc2.connect(filter);
+    this.droneLfo.connect(lfoGain);
+    lfoGain.connect(filter.frequency);
+    
+    filter.connect(this.droneGain);
+    this.droneGain.connect(this.masterGain);
+
+    // Start Oscillators
+    this.droneOsc1.start(0);
+    this.droneOsc2.start(0);
+    this.droneLfo.start(0);
+  }
+
+  // Toggle Mute State with Smooth Volume Fade
+  toggleMute() {
+    this.init();
+    if (!this.ctx) return true;
+    
+    // Resume context if suspended (browser security)
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+
+    if (this.isMuted) {
+      // Fade In
+      this.masterGain.gain.linearRampToValueAtTime(0.5, this.ctx.currentTime + 1.2);
+      this.isMuted = false;
+      this.playGlassChime(); // Audio feedback of activation
+    } else {
+      // Fade Out
+      this.masterGain.gain.linearRampToValueAtTime(0.0, this.ctx.currentTime + 0.6);
+      this.isMuted = true;
+    }
+    return this.isMuted;
+  }
+
+  // Play Futuristic Hover Beep
+  playHover() {
+    if (!this.ctx || this.isMuted) return;
+
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    const filter = this.ctx.createBiquadFilter();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(380, this.ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.12);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(2000, this.ctx.currentTime);
+
+    gain.gain.setValueAtTime(0.04, this.ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.masterGain);
+
+    osc.start();
+    osc.stop(this.ctx.currentTime + 0.16);
+  }
+
+  // Play Tactile Digital Click
+  playClick() {
+    if (!this.ctx || this.isMuted) return;
+
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(1400, this.ctx.currentTime);
+    osc.frequency.setValueAtTime(700, this.ctx.currentTime + 0.01);
+
+    gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+    gain.gain.setValueAtTime(0.001, this.ctx.currentTime + 0.03);
+
+    osc.connect(gain);
+    gain.connect(this.masterGain);
+
+    osc.start();
+    osc.stop(this.ctx.currentTime + 0.04);
+  }
+
+  // Play Holographic Glass Chime (for luxury selections)
+  playGlassChime() {
+    if (!this.ctx || this.isMuted) return;
+
+    const now = this.ctx.currentTime;
+    
+    // Play a lovely major triad chime
+    const frequencies = [880, 1100, 1320, 1760];
+    
+    frequencies.forEach((freq, idx) => {
+      const osc = this.ctx.createOscillator();
+      const oscGain = this.ctx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.03);
+      
+      // Exp decay
+      oscGain.gain.setValueAtTime(0.0, now);
+      oscGain.gain.linearRampToValueAtTime(0.035, now + idx * 0.03 + 0.01);
+      oscGain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 0.8);
+      
+      osc.connect(oscGain);
+      oscGain.connect(this.masterGain);
+      
+      // Connect some high-end chime to delay loop
+      if (idx === 3) {
+        oscGain.connect(this.delayNode);
+      }
+
+      osc.start(now + idx * 0.03);
+      osc.stop(now + idx * 0.03 + 0.9);
+    });
+  }
+
+  // Play Transition Swoosh
+  playSwoosh() {
+    if (!this.ctx || this.isMuted) return;
+
+    const bufferSize = this.ctx.sampleRate * 0.5; // 0.5 seconds
+    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    
+    // Fill buffer with white noise
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+
+    const noiseSource = this.ctx.createBufferSource();
+    noiseSource.buffer = buffer;
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.setValueAtTime(4.0, this.ctx.currentTime);
+    
+    // Sweep frequency up then down
+    filter.frequency.setValueAtTime(150, this.ctx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(1200, this.ctx.currentTime + 0.2);
+    filter.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.5);
+
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.0, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.07, this.ctx.currentTime + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.5);
+
+    noiseSource.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.masterGain);
+
+    noiseSource.start();
+    noiseSource.stop(this.ctx.currentTime + 0.5);
+  }
+
+  // Play Cyberpunk Sci-Fi Alert (Holographic alert chime)
+  playAlert() {
+    if (!this.ctx || this.isMuted) return;
+
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(600, now);
+    osc.frequency.setValueAtTime(800, now + 0.08);
+    osc.frequency.setValueAtTime(1000, now + 0.16);
+    
+    gain.gain.setValueAtTime(0.015, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+    
+    osc.connect(gain);
+    gain.connect(this.masterGain);
+    
+    osc.start(now);
+    osc.stop(now + 0.3);
+  }
+}
+
+// Export singleton instance to window object
+window.phantomSound = new PhantomSoundSystem();
+
+  </script>
+
+  <script>
+    /**
+ * PHANTOM STUDIOS — Interactive WebGL Background Engine
+ * Renders thousands of responsive volumetric particles using Three.js.
+ * Features ultra-smooth mouse-repulsion physics and organic slow drift.
+ */
+
+class PhantomWebGLBackground {
+  constructor() {
+    this.container = null;
+    this.canvas = null;
+    this.scene = null;
+    this.camera = null;
+    this.renderer = null;
+    this.particles = null;
+    this.particleCount = 1200;
+    
+    // Mouse coordinates (normalized -1 to 1)
+    this.mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    this.raycaster = null;
+    this.plane = null;
+    this.mouse3D = null;
+    
+    // Particle data arrays for custom physics
+    this.particlePositions = [];
+    this.particleVelocities = [];
+    this.particleBasePositions = [];
+    this.particleSizes = [];
+    this.particleColors = [];
+    this.particleSpeeds = [];
+    this.particleNoiseOffsets = [];
+
+    this.initBound = this.init.bind(this);
+    this.animateBound = this.animate.bind(this);
+    this.onResizeBound = this.onResize.bind(this);
+    this.onMouseMoveBound = this.onMouseMove.bind(this);
+  }
+
+  // Initialize WebGL Scene
+  init(containerId) {
+    this.container = document.getElementById(containerId);
+    if (!this.container) return;
+
+    // Check if THREE is defined (loaded via CDN)
+    if (typeof THREE === 'undefined') {
+      console.error("Three.js library not loaded. Retrying in 100ms...");
+      setTimeout(() => this.init(containerId), 100);
+      return;
+    }
+
+    this.canvas = document.createElement('canvas');
+    this.canvas.id = 'three-bg-canvas';
+    this.canvas.style.position = 'absolute';
+    this.canvas.style.top = '0';
+    this.canvas.style.left = '0';
+    this.canvas.style.width = '100%';
+    this.canvas.style.height = '100%';
+    this.canvas.style.zIndex = '1';
+    this.canvas.style.pointerEvents = 'none'; // Background only
+    this.container.appendChild(this.canvas);
+
+    // 1. Scene Setup
+    this.scene = new THREE.Scene();
+    this.scene.fog = new THREE.FogExp2(0x050505, 0.015);
+
+    // 2. Camera Setup
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    this.camera = new THREE.PerspectiveCamera(65, width / height, 0.1, 100);
+    this.camera.position.z = 30;
+
+    // 3. Renderer Setup (Alpha enabled to blend with CSS backgrounds)
+    this.renderer = new THREE.WebGLRenderer({
+      canvas: this.canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance"
+    });
+    this.renderer.setSize(width, height);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // 4. Mouse Interactivity Helpers
+    this.raycaster = new THREE.Raycaster();
+    this.mouse3D = new THREE.Vector3(0, 0, 0);
+    
+    // Create an invisible plane at z=0 to project mouse coordinates
+    this.plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+
+    // 5. Generate Particles
+    this.createParticleSystem();
+
+    // 6. Event Listeners
+    window.addEventListener('resize', this.onResizeBound);
+    window.addEventListener('mousemove', this.onMouseMoveBound);
+
+    // 7. Start Loop
+    this.animateBound();
+    console.log("Phantom WebGL Background Initialized.");
+  }
+
+  // Create customized particle cloud
+  createParticleSystem() {
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(this.particleCount * 3);
+    const colors = new Float32Array(this.particleCount * 3);
+    const sizes = new Float32Array(this.particleCount);
+
+    // Custom circular glowing sprite
+    const sprite = this.createGlowingParticleTexture();
+
+    const crimson = new THREE.Color(0xff1f1f); // #ff1f1f Crimson Red
+    const silver = new THREE.Color(0xd2d2d7);  // Silver
+    const darkRed = new THREE.Color(0x660000); // Dark Crimson
+
+    for (let i = 0; i < this.particleCount; i++) {
+      // Position particles in a cylindrical/ellipsoidal space
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(Math.random() * 2 - 1);
+      const radius = 10 + Math.random() * 28;
+
+      const x = radius * Math.sin(phi) * Math.cos(theta);
+      const y = radius * Math.sin(phi) * Math.sin(theta) * 0.7; // Flattened slightly
+      const z = radius * Math.cos(phi) * 0.8 - 5; // offset backward
+
+      positions[i * 3] = x;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = z;
+
+      // Base positions for return spring physical simulation
+      this.particleBasePositions.push(new THREE.Vector3(x, y, z));
+      this.particlePositions.push(new THREE.Vector3(x, y, z));
+      this.particleVelocities.push(new THREE.Vector3(0, 0, 0));
+
+      // Particle speeds and noise details
+      this.particleSpeeds.push(0.02 + Math.random() * 0.04);
+      this.particleNoiseOffsets.push({
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        z: Math.random() * 100
+      });
+
+      // Colors: 75% glowing red tones, 25% glowing silver/white
+      let particleColor;
+      const roll = Math.random();
+      if (roll < 0.60) {
+        // Vibrant neon crimson red
+        particleColor = crimson.clone().multiplyScalar(0.7 + Math.random() * 0.4);
+      } else if (roll < 0.85) {
+        // Deep hot crimson (lower brightness/ambient)
+        particleColor = darkRed.clone().multiplyScalar(0.8 + Math.random() * 0.4);
+      } else {
+        // Cyber silver sparks
+        particleColor = silver.clone().multiplyScalar(0.6 + Math.random() * 0.4);
+      }
+
+      colors[i * 3] = particleColor.r;
+      colors[i * 3 + 1] = particleColor.g;
+      colors[i * 3 + 2] = particleColor.b;
+
+      // Variable sizing: tiny micro dust to medium floating orbs
+      sizes[i] = 0.08 + Math.pow(Math.random(), 3) * 0.6;
+    }
+
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    // Custom Shader-like Points Material using Canvas Sprite
+    const material = new THREE.PointsMaterial({
+      size: 0.9,
+      map: sprite,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      vertexColors: true,
+      opacity: 0.8
+    });
+
+    this.particles = new THREE.Points(geometry, material);
+    this.scene.add(this.particles);
+  }
+
+  // Create HTML5 Canvas Glowing Soft Circle Sprite
+  createGlowingParticleTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 32;
+    canvas.height = 32;
+    const ctx = canvas.getContext('2d');
+
+    // Create custom radial gradient to simulate luxurious volumetric light glow
+    const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');      // Hot core
+    grad.addColorStop(0.18, 'rgba(255, 255, 255, 0.9)');
+    grad.addColorStop(0.4, 'rgba(255, 255, 255, 0.3)');  // Glowing edge
+    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');      // Empty transparent border
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 32, 32);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    return texture;
+  }
+
+  // Handle Resize
+  onResize() {
+    if (!this.renderer) return;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(width, height);
+  }
+
+  // Track Mouse movement and interpolate smoothly
+  onMouseMove(e) {
+    // Normalise mouse coords for three.js raycaster (-1 to +1)
+    this.mouse.targetX = (e.clientX / window.innerWidth) * 2 - 1;
+    this.mouse.targetY = -(e.clientY / window.innerHeight) * 2 + 1;
+  }
+
+  // Loop
+  animate() {
+    requestAnimationFrame(this.animateBound);
+
+    if (!this.renderer) return;
+
+    const time = Date.now() * 0.0002;
+
+    // 1. Smoothly interpolate mouse coords for cinematic inertia (ultra-premium keynote drift)
+    this.mouse.x += (this.mouse.targetX - this.mouse.x) * 0.024;
+    this.mouse.y += (this.mouse.targetY - this.mouse.y) * 0.024;
+
+    // 2. Project 2D Mouse to 3D Plane coordinates
+    this.raycaster.setFromCamera(new THREE.Vector2(this.mouse.x, this.mouse.y), this.camera);
+    this.raycaster.ray.intersectPlane(this.plane, this.mouse3D);
+
+    // 3. Dynamic Camera Drift (Parallax) based on mouse
+    this.camera.position.x += (this.mouse.x * 4.8 - this.camera.position.x) * 0.016;
+    this.camera.position.y += (this.mouse.y * 3.2 - this.camera.position.y) * 0.016;
+    this.camera.lookAt(new THREE.Vector3(0, 0, -5));
+
+    // 4. Update Particle Physics
+    const positions = this.particles.geometry.attributes.position.array;
+
+    for (let i = 0; i < this.particleCount; i++) {
+      const idx = i * 3;
+      
+      let x = positions[idx];
+      let y = positions[idx + 1];
+      let z = positions[idx + 2];
+
+      const base = this.particleBasePositions[i];
+      const noise = this.particleNoiseOffsets[i];
+      const speed = this.particleSpeeds[i];
+
+      // A. Organic drift using sine/cosine offsets (simulates micro wind/fog)
+      const driftX = Math.sin(time * 3 + noise.x) * speed * 2.5;
+      const driftY = Math.cos(time * 2.5 + noise.y) * speed * 2.0;
+      const driftZ = Math.sin(time * 4 + noise.z) * speed * 1.5;
+
+      const targetX = base.x + driftX;
+      const targetY = base.y + driftY;
+      const targetZ = base.z + driftZ;
+
+      // B. Mouse repulsion physics (magnetic field deflection)
+      const dx = x - this.mouse3D.x;
+      const dy = y - this.mouse3D.y;
+      const dz = z - this.mouse3D.z;
+      const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+      const repulsionRadius = 9.0;
+      let forceX = 0;
+      let forceY = 0;
+      let forceZ = 0;
+
+      if (distance < repulsionRadius) {
+        // Stronger repulsion the closer the particle is
+        const force = (repulsionRadius - distance) / repulsionRadius;
+        const pushIntensity = 4.2;
+        
+        forceX = (dx / distance) * force * pushIntensity;
+        forceY = (dy / distance) * force * pushIntensity * 0.8;
+        forceZ = (dz / distance) * force * pushIntensity * 0.5;
+      }
+
+      // C. Spring physics: pull particle back to its organic target position
+      const springConstant = 0.06; // Spring strength
+      const friction = 0.86;        // Inertia dampening
+
+      let vx = this.particleVelocities[i].x;
+      let vy = this.particleVelocities[i].y;
+      let vz = this.particleVelocities[i].z;
+
+      // Acceleration towards target + mouse force
+      const ax = (targetX - x) * springConstant + forceX;
+      const ay = (targetY - y) * springConstant + forceY;
+      const az = (targetZ - z) * springConstant + forceZ;
+
+      vx = (vx + ax) * friction;
+      vy = (vy + ay) * friction;
+      vz = (vz + az) * friction;
+
+      // Save new velocity
+      this.particleVelocities[i].set(vx, vy, vz);
+
+      // Apply velocity
+      positions[idx] += vx;
+      positions[idx + 1] += vy;
+      positions[idx + 2] += vz;
+    }
+
+    // Mark geometry positions as dirty to trigger GPU update
+    this.particles.geometry.attributes.position.needsUpdate = true;
+
+    // Slowly rotate particle system as a whole for spatial volume feeling
+    this.particles.rotation.y = time * 0.08;
+    this.particles.rotation.x = time * 0.03;
+
+    this.renderer.render(this.scene, this.camera);
+  }
+}
+
+// Export singleton instance to window object
+window.phantomWebGL = new PhantomWebGLBackground();
+
+  </script>
+
+  <script>
+    /**
+ * PHANTOM STUDIOS — Application Core Logic
+ */
+document.addEventListener("DOMContentLoaded", () => {
+  const state = {
+    currentProjectIndex: 0,
+    projects: [
+      {
+        name: "PROJECT_FRAME // 01",
+        desc: "Это динамичный высокотехнологичный фрейм-плейсхолдер. Готов к интеграции вашего портфолио. Сюда можно будет легко вставить живые HTML-файлы, интерактивные WebGL-демо или видеопрезентации.",
+        counter: "СЛОТ_ДОКА // 01",
+        tags: ["Three.js", "Shaders", "Interactive"],
+        progress: "33.33%"
+      },
+      {
+        name: "PROJECT_FRAME // 02",
+        desc: "Высококонтрастный люксовый визуальный плейсхолдер, спроектированный для активного встраивания iframe. Поддерживает бесшовную интеграцию и кастомные панели телеметрии.",
+        counter: "СЛОТ_ДОКА // 02",
+        tags: ["GSAP", "Liquid Glass", "Motion"],
+        progress: "66.66%"
+      },
+      {
+        name: "PROJECT_FRAME // 03",
+        desc: "Полностью адаптивный, высокопроизводительный пустой фрейм для презентации премиальных автомобильных или архитектурных проектов.",
+        counter: "СЛОТ_ДОКА // 03",
+        tags: ["WebGL", "Acoustical", "60FPS"],
+        progress: "100%"
+      }
+    ],
+    processSteps: [
+      {
+        name: "ИССЛЕДОВАНИЕ",
+        desc: "Глубокое погружение в экосистему бренда. Проведение технического аудита, определение креативных целей и подготовка голографических основ дизайна."
+      },
+      {
+        name: "АРТ-ДИРЕКШН",
+        desc: "Создание гармоничных высококонтрастных цветовых систем HSL, подбор строгих швейцарских шрифтовых сеток и разработка премиального дизайн-кода."
+      },
+      {
+        name: "АНИМАЦИЯ",
+        desc: "Разработка physical-модели анимации с эффектом затухания, настройка интерполяции координат (LERP), плавных переходов камеры и сложной пространственной параллакс-динамики."
+      },
+      {
+        name: "РАЗРАБОТКА",
+        desc: "Программирование производительных, чистых и семантических фронтенд-модулей с использованием ванильных стандартов и аппаратного ускорения GPU."
+      },
+      {
+        name: "ОПТИМИЗАЦИЯ",
+        desc: "Снижение циклов отрисовки DOM, оптимизация утечек памяти, стабилизация частоты кадров и настройка процедурного звукового движка Web Audio для нулевой задержки."
+      },
+      {
+        name: "ЗАПУСК",
+        desc: "Сборка полных данных телеметрии, обновление безопасных DNS-узлов, развертывание серверного окружения и запуск глобальной дистрибуции проекта."
+      }
+    ],
+    isTransitioning: false,
+    activeTab: "webgl"
+  };
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Trigger audio initialization on first interaction
+  const triggerAudioInit = () => {
+    if (window.phantomSound) {
+      window.phantomSound.init();
+    }
+  };
+  window.addEventListener("click", triggerAudioInit, { once: true });
+  window.addEventListener("scroll", triggerAudioInit, { once: true });
+
+  // ==========================================================================
+  // 2. TOGGLE THEME LOGIC
+  // ==========================================================================
+  const darkBtn = document.getElementById("header-theme-dark-btn");
+  const lightBtn = document.getElementById("header-theme-light-btn");
+
+  if (darkBtn && lightBtn) {
+    darkBtn.addEventListener("click", () => {
+      document.body.classList.remove("light-theme");
+      darkBtn.classList.add("active");
+      lightBtn.classList.remove("active");
+      if (window.phantomSound) window.phantomSound.playClick();
+    });
+
+    lightBtn.addEventListener("click", () => {
+      document.body.classList.add("light-theme");
+      lightBtn.classList.add("active");
+      darkBtn.classList.remove("active");
+      if (window.phantomSound) window.phantomSound.playClick();
+    });
+  }
+
+  // ==========================================================================
+  // 3. OS LOADER SEQUENCE
+  // ==========================================================================
+  const runLoaderSequence = () => {
+    const logsContainer = document.getElementById("loader-logs");
+    const progressFill = document.getElementById("loader-progress-fill");
+    const percentageText = document.getElementById("loader-percentage");
+    
+    const logs = [
+      "ПОСЛЕДОВАТЕЛЬНОСТЬ РАЗВЕРТЫВАНИЯ СИСТЕМЫ... OK",
+      "ДВИЖОК PHANTOM_CORE v4.82 ИНИЦИАЛИЗИРОВАН",
+      "ПОДКЛЮЧЕНИЕ К НЕЙРОННОМУ УЗЛУ ДАННЫХ...",
+      "ИНТЕРФЕЙС PHANTOM УСПЕШНО ЗАГРУЖЕН."
+    ];
+
+    let currentLogIndex = 0;
+    let currentProgress = 0;
+
+    const addLogLine = () => {
+      if (currentLogIndex >= logs.length || !logsContainer) return;
+      const line = document.createElement("div");
+      line.className = "loader-log-line active";
+      line.innerHTML = `> ${logs[currentLogIndex]}`;
+      logsContainer.appendChild(line);
+      currentLogIndex++;
+      setTimeout(addLogLine, 100);
+    };
+    setTimeout(addLogLine, 50);
+
+    const progressInterval = setInterval(() => {
+      currentProgress += 5;
+      if (currentProgress >= 100) {
+        currentProgress = 100;
+        clearInterval(progressInterval);
+        triggerLoaderComplete();
+      }
+      if (percentageText) percentageText.textContent = `${currentProgress}%`;
+      if (progressFill) progressFill.style.width = `${currentProgress}%`;
+    }, 25);
+  };
+
+  const triggerLoaderComplete = () => {
+    const loader = document.getElementById("loader");
+    gsap.to(loader, {
+      opacity: 0, duration: 0.4, onComplete: () => {
+        if (loader) loader.style.display = "none";
+        if (window.phantomWebGL) window.phantomWebGL.init("three-bg-container");
+        revealHeroSection();
+        initSmoothScroll();
+        setupScrollAnimations();
+      }
+    });
+  };
+
+  const revealHeroSection = () => {
+    const heroTitle = document.getElementById("hero-title");
+    const letters = heroTitle.querySelectorAll("span span");
+    
+    gsap.set(letters, { opacity: 0, filter: "blur(25px)", y: 40 });
+    
+    const revealTl = gsap.timeline();
+    revealTl.to(letters, {
+      opacity: 1, filter: "blur(0px)", y: 0, duration: 1.2, stagger: 0.05, ease: "power4.out"
+    })
+    .to("#hero-subtext", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
+    .to("#hero-buttons", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.6")
+    .to("#scroll-indicator", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.4");
+  };
+
+  runLoaderSequence();
+
+  // ==========================================================================
+  // 4. LENIS SMOOTH MOMENTUM SCROLLING
+  // ==========================================================================
+  const initSmoothScroll = () => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+
+    document.querySelectorAll("a[href^='#']").forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetId = anchor.getAttribute("href");
+        const target = document.querySelector(targetId);
+        if (target) {
+          lenis.scrollTo(target, { offset: -40, duration: 1.2 });
+        }
+      });
+    });
+  };
+
+  // ==========================================================================
+  // 5. SCROLLTRIGGER SECTION ANIMATIONS
+  // ==========================================================================
+  const setupScrollAnimations = () => {
+    gsap.fromTo("#process-detail-display", { opacity: 0, y: 30 }, {
+      opacity: 1, y: 0, duration: 1.0, ease: "power3.out",
+      scrollTrigger: { trigger: "#process", start: "top 75%", toggleActions: "play none none none" }
+    });
+
+    const cards = document.querySelectorAll(".tech-card");
+    cards.forEach((card, index) => {
+      const yOffset = (index % 2 === 0) ? -20 : -40;
+      gsap.from(card, {
+        opacity: 0, y: 40, duration: 0.8, ease: "power3.out",
+        scrollTrigger: { trigger: "#tech-stack", start: "top 80%", toggleActions: "play none none none" },
+        delay: index * 0.08
+      });
+      gsap.to(card, {
+        y: yOffset, ease: "none",
+        scrollTrigger: { trigger: "#tech-stack", start: "top bottom", end: "bottom top", scrub: true }
+      });
+    });
+
+    gsap.to("#quote-reveal-text", {
+      opacity: 1, filter: "blur(0px)", scale: 1, duration: 1.5, ease: "power4.out",
+      scrollTrigger: { trigger: "#quote-statement", start: "top 65%", toggleActions: "play none none none" }
+    });
+
+    const stats = document.querySelectorAll(".stat-number");
+    stats.forEach((stat) => {
+      const target = parseInt(stat.getAttribute("data-target"), 10);
+      const isFPS = target === 60;
+
+      gsap.fromTo(stat, { innerText: 0 }, {
+        innerText: target, duration: 1.5, ease: "power3.out",
+        scrollTrigger: { trigger: stat, start: "top 95%", toggleActions: "play none none none" },
+        snap: { innerText: 1 },
+        onUpdate: function() {
+          if (isFPS) {
+            stat.textContent = `${Math.floor(this.targets()[0].innerText)}FPS`;
+          } else {
+            stat.textContent = `${Math.floor(this.targets()[0].innerText)}+`;
+          }
+        },
+        onComplete: () => { stat.classList.add("glow-active"); }
+      });
+    });
+  };
+
+  // ==========================================================================
+  // 6. SHOWCASE ENGINE & PROCESS TIMELINE CLICKERS
+  // ==========================================================================
+  const prevBtn = document.getElementById("prev-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const videoWrapper = document.getElementById("video-wrapper");
+  const projectCounter = document.getElementById("project-counter");
+  const projectName = document.getElementById("project-name");
+  const projectDesc = document.getElementById("project-desc");
+  const projectTags = document.getElementById("project-tags");
+  const progressFill = document.getElementById("project-progress-fill");
+
+  const switchProject = (direction) => {
+    if (state.isTransitioning) return;
+    state.isTransitioning = true;
+    
+    if (direction === "next") {
+      state.currentProjectIndex = (state.currentProjectIndex + 1) % state.projects.length;
+    } else {
+      state.currentProjectIndex = (state.currentProjectIndex - 1 + state.projects.length) % state.projects.length;
+    }
+
+    const project = state.projects[state.currentProjectIndex];
+    if (videoWrapper) videoWrapper.classList.add("glitch-active");
+    
+    gsap.to("#project-card", {
+      opacity: 0, y: 10, duration: 0.2, onComplete: () => {
+        if (projectCounter) projectCounter.textContent = project.counter;
+        if (projectName) projectName.textContent = project.name;
+        if (projectDesc) projectDesc.textContent = project.desc;
+        if (progressFill) progressFill.style.width = project.progress;
+        
+        if (projectTags) {
+          projectTags.innerHTML = "";
+          project.tags.forEach(t => {
+            const pill = document.createElement("span");
+            pill.className = "tech-tag-pill";
+            pill.textContent = t;
+            projectTags.appendChild(pill);
+          });
+        }
+      }
+    });
+
+    gsap.to("#project-card", {
+      opacity: 1, y: 0, duration: 0.4, delay: 0.2, onComplete: () => {
+        if (videoWrapper) videoWrapper.classList.remove("glitch-active");
+        state.isTransitioning = false;
+      }
+    });
+  };
+
+  if (prevBtn) prevBtn.addEventListener("click", () => switchProject("prev"));
+  if (nextBtn) nextBtn.addEventListener("click", () => switchProject("next"));
+
+  const stepNodes = document.querySelectorAll(".process-step-node");
+  const processDetailName = document.getElementById("process-detail-name");
+  const processDetailDesc = document.getElementById("process-detail-desc");
+  const processTimelineFill = document.getElementById("process-timeline-fill");
+
+  stepNodes.forEach((node, index) => {
+    node.addEventListener("click", () => {
+      stepNodes.forEach(n => n.classList.remove("active"));
+      node.classList.add("active");
+
+      if (processTimelineFill) processTimelineFill.style.width = `${((index + 1) / 6) * 100}%`;
+      const info = state.processSteps[index];
+
+      gsap.timeline()
+        .to("#process-detail-display", {
+          opacity: 0, y: 5, duration: 0.2, onComplete: () => {
+            if (processDetailName) processDetailName.textContent = info.name;
+            if (processDetailDesc) processDetailDesc.textContent = info.desc;
+          }
+        })
+        .to("#process-detail-display", { opacity: 1, y: 0, duration: 0.4 });
+    });
+  });
+
+  const tabPills = document.querySelectorAll(".skills-console-pill");
+  const consoleScreenId = document.getElementById("console-subsystem-id");
+  const tabHudStrings = {
+    webgl: "CORE_WEBGL_3D", motion: "GSAP_MOTION_CHOREO", branding: "LUXURY_BRAND_IDENTITY",
+    uiux: "UI_UX_HUD_LAYOUTS", engineering: "FRONTEND_PERFORMANCE_CODE", audio: "PROCEDURAL_ACOUSTIC_SYNTH"
+  };
+
+  tabPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const tabId = pill.getAttribute("data-tab");
+      if (tabId === state.activeTab) return;
+      state.activeTab = tabId;
+
+      tabPills.forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+
+      if (consoleScreenId) consoleScreenId.textContent = tabHudStrings[tabId];
+      
+      const activeTabContent = document.querySelector(`.skill-tab-content.active`);
+      const targetTabContent = document.getElementById(`tab-${tabId}`);
+
+      gsap.timeline()
+        .to(activeTabContent, {
+          opacity: 0, y: -5, duration: 0.2, onComplete: () => {
+            if (activeTabContent) activeTabContent.classList.remove("active");
+            if (targetTabContent) targetTabContent.classList.add("active");
+            if (tabId === "engineering") { startEngineeringLogsTypewriter(); }
+          }
+        })
+        .fromTo(targetTabContent, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.4 });
+    });
+  });
+
+  const startEngineeringLogsTypewriter = () => {
+    const logsWrap = document.getElementById("engineering-console-logs");
+    if (!logsWrap) return;
+    logsWrap.innerHTML = "";
+
+    const rows = [
+      "SYS_INIT: КОМПИЛЯЦИЯ КОНВЕЙЕРА...",
+      "GPU_ACCELERATOR: АКТИВИРОВАН (УЗЕЛ: DIRECT3D12)",
+      "DOM_TREE_WEIGHT: 0.12ms ОПТИМИЗИРОВАН",
+      "RENDER_LATENCY: 0.74ms (ЦЕЛЬ: <1.5ms)",
+      "LENIS_DECEL_COEFF: 0.88 // ПЛАВНОСТЬ: TRUE",
+      "SYS_LINK: PHANTOM РАЗВЕРНУТ // 60FPS СТАБИЛЬНО"
+    ];
+
+    let rowIdx = 0;
+    const printRow = () => {
+      if (state.activeTab !== "engineering" || rowIdx >= rows.length) return;
+      const logNode = document.createElement("div");
+      logNode.className = "engineering-log-row";
+      if (rowIdx === 1 || rowIdx === 3) { logNode.className += " accent"; }
+      logNode.textContent = `> ${rows[rowIdx]}`;
+      logsWrap.appendChild(logNode);
+      rowIdx++;
+      setTimeout(printRow, 150);
+    };
+    printRow();
+  };
+});
+
+  </script>
+</body>
+</html>
